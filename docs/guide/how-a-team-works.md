@@ -75,8 +75,8 @@ closed by hand, with no change linked to it, counts as released in the first rel
 closed. If Dependabot already has a PR open bringing that release in, the task waits for it to
 merge too, which [it does by itself](#dependency-updates). Until then
 the task's card in **Blocked** says which link it waits on and whose move that is, though it asks
-you nothing. If its PR is already up, its card stays in **Review** and says the same. Open its
-card's details in the [Overseer](overseer.md) (`Enter`) to see how far the change has got, like
+you nothing. If its PR is already up, its card stays in **Review** and says the same. Select its
+card in [Overseer](overseer.md#the-cards-panel) to see how far the change has got, like
 `Waiting on tui-style-guide#84: merged, not released`.
 
 A pitch can wait the same way once its tasks have closed, when the whole works only once a release
