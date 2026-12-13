@@ -90,10 +90,13 @@ that hold the letters anywhere, best match first; `Enter` runs the one at the to
 this page is one of those commands, so anything you can press you can also run by name, and you
 can change its key under [Settings → Keyboard Shortcuts](teams.md#settings).
 
-The menus list everything, wherever you are. An item that can't run here is dimmed, with its key
-beside it, and does nothing. With a menu open, each item's underlined letter is its own: press it to
+**Cards** is on the menu bar only in Work, and **Agents** only in Overseer. The other menus are the same
+in both. An item that can't run here is dimmed, with its key beside it, and does nothing. A few commands,
+like **Trends**, **Spending** and **New team**, are in no menu: run them from Commands.
+
+With a menu open, each item's underlined letter is its own: press it to
 run that item. **Go** holds the screens and the Assistant, with the one you're on and a showing
-Assistant marked `●`, **Details** for what's selected in Overseer, then a team and what's new. `Ctrl+Q` quits the app.
+Assistant marked `●`, **Details** for what's selected in Overseer, Work's **Priority Inbox**, then a team and what's new. `Ctrl+Q` quits the app.
 
 ## Copying and links
 

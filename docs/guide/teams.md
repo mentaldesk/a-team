@@ -108,10 +108,28 @@ base in when the PR conflicts with it, and marks it ready once it's green. While
 draft it shows In progress on the board of the team that runs that repo, then in Review once it's
 ready, where `a` merges it. Releasing stays yours. For a repo not listed, the Dev hands the task back saying the team doesn't contribute to it.
 
+**Releases** says when A-Team runs the repo's `release.yml` workflow, which needs a `workflow_dispatch` trigger:
+
+- **Never**, the default: you run it yourself, or the repo deploys itself on every merge.
+- **Daily**: at most once a day, when something has merged since the latest release.
+- **Continuous**: on the dispatcher's next pass after anything merges.
+
+It runs under your own GitHub sign-in, and carries on while the team is paused. A release that fails isn't
+tried again until the next merge.
+
 **In progress** is how many tasks can be In progress at once. A PR waiting on you doesn't
 count, so however many wait for your review, the Dev keeps starting Ready work. An Urgent task or a
 fix may take one more. **Devs** is how many Dev runs go at once, whether building a task or answering
 a review on one.
+
+The other limits are about what waits, on you or on the team:
+
+- **Pitched**: how many pitches are in front of you at once.
+- **Exploring**: how many drafted pitches wait for room in Pitched. Once it's full, the Lead drafts no more.
+- **Ideas**: how many of the Lead's and Customer lead's own Ideas wait for your Priority. Once it's full, the Lead stops
+  looking for new ones.
+- **Ready floor**: with fewer Ready tasks than this that the Dev can start, the Lead warns in its run's summary that the Dev is
+  running out of work.
 
 **Innovation**, from 0 to 100, is how bold the Lead's discoveries are. 0 keeps the lights on: every
 discovery looks for friction and faults, as it always has. 100 looks for step changes: every discovery
