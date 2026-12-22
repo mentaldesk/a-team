@@ -23,12 +23,16 @@ this machine, and nowhere else.
   [left for you](work.md#criteria). A later run removes that worktree once
   the PR has merged, if it's still at the PR's last commit with no tracked file changed. Any other
   worktree stays, and the run's summary says why. The Customer lead's are cleaned up the same way.
-- **You decide** which of the Lead's pitches get built, and you accept the finished work. Only you
-  approve or merge, and the Lead closes a pitch only once its tasks have all closed.
+- **You decide** which of the Lead's pitches get built, and you accept the finished work. Nothing is
+  approved or merged without your word: the Lead approves a pitch only on your plain yes, and only
+  Dependabot's updates [merge by themselves](#dependency-updates). The Lead closes a pitch only once its
+  tasks have all closed.
 
 Neither agent runs all the time. A dispatcher checks every couple of minutes whether a role has
 something to do, like your feedback, an approved pitch or failing CI, and starts a run for it when it
-does. An idle team costs nothing. A run sees the tools your terminal sees: it starts with the `PATH`
+does. Checking costs nothing, so an idle team costs nothing, except that while there's an Idea to pitch
+or room for new ones, the Lead runs every few hours to pitch or discover (`dispatch.creativeEvery`, 3 hours
+by default; see [Ideas and priorities](#ideas-and-priorities)). A run sees the tools your terminal sees: it starts with the `PATH`
 your login shell gives a new terminal, read afresh each time, so a tool you add to `.zprofile` or
 `.zshrc` is there from the next run without reinstalling anything. If your shell can't be read
 within 5 seconds, the run starts anyway with `/usr/local/bin` and `/opt/homebrew/bin` added, and the
@@ -51,7 +55,7 @@ Idea → Exploring → Pitched → Approved → Building ───────�
 | Approved | You agreed; the Lead breaks it into tasks |
 | Building | Its tasks are in flight |
 | Ready | A task the Dev can pick up |
-| In progress | The Dev is building it, another team's Dev is getting its change to this repo ready, or it's one of your Ideas an open PR closes |
+| In progress | The Dev is building it or making a Dependabot PR green, another team's Dev is getting its change to this repo ready, or it's one of your Ideas an open PR closes |
 | In review | A PR waiting for you: a task's, the Customer lead's docs PR, or another team's Dev's change to this repo |
 | Done | Merged or closed, or a pitch whose tasks have all closed |
 
@@ -63,7 +67,7 @@ blocked by it on GitHub, and becomes ready to start by itself when that one clos
 One of your own Ideas moves by itself when an open PR says it closes it, the link GitHub closes it by on merge,
 whoever opened the PR: you by hand, or the Dev for another task. On the board's next read it goes to In progress, and
 its history says `Idea → In progress · PR #739 opened`. It leaves Triage, and the Lead doesn't rank it, pitch it or
-discover around it. If the PR closes without merging, it goes back to Idea with its Priority as it was; merged, it closes
+discover around it. If the PR closes without merging, or stops saying it closes it, it goes back to Idea with its Priority as it was; merged, it closes
 and goes to Done. A pitch, or an item of yours already past Idea, never moves this way.
 
 A task that needs a change in another repo first, like a fix in a shared library, waits on that
@@ -83,11 +87,11 @@ A pitch can wait the same way once its tasks have closed, when the whole works o
 ships or another repo changes: say, an installer the next release publishes. The Lead records the
 wait on the pitch, on a merged PR in the team's own repo until a release carries it, or on an issue
 or PR in another repo. While it waits, its card sits in **Blocked** saying what it waits on, like
-`waits on a-team#52: merged, not released`, and nothing asks you about it. Once the wait is over
+`#48 ⛓ waits on a-team's release · yours`, and nothing asks you about it. Once the wait is over
 the board says so on the pitch, and the Lead checks it and closes it.
 
 Whatever another task waits on comes first: the Dev takes a Ready task some task waits on before
-any other, and the Lead pitches such an Idea before any other, whatever their Priority. Priority
+any other but a [fix](#the-board), and the Lead pitches such an Idea before any other, whatever their Priority. Priority
 still orders them among themselves, and nobody's Priority changes.
 
 One kind of task has no pitch: a **fix**. When CI fails on the default branch, say after two PRs
@@ -120,7 +124,7 @@ with GitHub's reason. The dispatcher goes on trying, so changing what's stopping
 ## Pictures in a pitch
 
 Tick **Mockups** on a [team's form](teams.md#a-teams-settings) and a pitch that adds or changes a
-screen shows it, built for real. Before the pitch goes up, the Lead builds the screen in a scratch
+screen of a terminal app shows it, built for real. A web or desktop product gets no pictures. Before the pitch goes up, the Lead builds the screen in a scratch
 worktree with the real controls, the real theme and made-up rows, and takes one picture per screen.
 They go in the pitch under **What it'll look like**, each captioned with what it shows, above the
 text **Mockup**, which stays because it names each control for the Dev. Where the two disagree, the
@@ -141,8 +145,8 @@ Work waits for you in two places, and no agent moves it on without you.
   "Let's build it", approves it too, just as Not now in a comment shelves it: the Lead acts on your
   word and says so. A yes with a condition leaves the pitch for you to approve once it's revised.
 - **In review.** You merge a task's PR. Nothing is done until you say so. A task reaches you here
-  by itself once its PR is out of draft, green and clear of its base, however it left draft; if the
-  Reviewer never read it, the PR says so. Once every task of a
+  by itself once its PR is out of draft, green and clear of its base, however it left draft, and once
+  the Dev has answered the Reviewer's review if there is one; if the Reviewer never read it, the PR says so. Once every task of a
   pitch has closed, the Lead checks the whole and closes it, so a finished pitch doesn't come back
   to you. A pitch another pitch's work already built, the Lead closes too, naming the merged PRs
   that built it.
@@ -179,9 +183,10 @@ was tried, and any reply from you frees it ([Work](work.md#answering-from-a-card
 When a task needs a GitHub Actions secret, like a deploy token, the agent asks for it by name and never for
 its value in a comment. You [give it in Work](work.md#answering-from-a-card), and that frees the task with no reply.
 
-To hold a task yourself, select its card in Work and press `h` (**Hold**), and say why. To take any
-hold off, yours or an agent's, press `h` again (**Release hold**), or use **Release hold** in the
-reader ([Work](work.md#answering-from-a-card)).
+To hold a task yourself, run `a-team board <team> hold you <n> <file>`, with why in `<file>`. Work
+shows a Ready task only once it's held or waits on another repo, so there `h` (**Hold**) can hold only
+one that waits. To take any hold off, yours or an agent's, press `h` on its card in Work
+(**Release hold**), or use **Release hold** in the reader ([Work](work.md#answering-from-a-card)).
 
 ## What a card says about an item
 
@@ -247,7 +252,8 @@ panel in [Overseer](overseer.md#the-teams-panel).
   Until then it writes none. Only GitHub saying the page isn't there starts this: if GitHub doesn't
   answer, the Customer lead waits for the next pass.
 - **When a pitch is done**, it reads what the pitch shipped and checks the user docs cover it:
-  the README, guides and in-app help written as text.
+  the README, guides and in-app help written as text. Pitches done before you turned it on are left
+  to its first audit.
 - **If they don't**, it writes what's missing into one docs PR, `Docs: what's changed since <date>`,
   whose description lists each change in a line. While that PR is open, the next pitch that's done adds
   to it rather than opening another.

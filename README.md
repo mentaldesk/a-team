@@ -49,8 +49,8 @@ The app opens only once there's a team, so your first one starts by hand:
    the Reviewer. Leave `app` as `null`: the next step fills it in. `a-team teams` lists the teams it finds. Check the team with
    `a-team board <name> check`: it prints one line per thing it finds, marked `problem` or `note`, and exits 1 if the team
    can't run, or 2 if it can but something's missing, like its vision or a label. The app's Teams
-   screen shows the same problems, and F12 (or *Repair*) in a team's form sets its board up again, as
-   `a-team board <name> setup` does.
+   screen shows the same problems, and where a label is missing, F12 (or *Repair*) in the team's form
+   sets its board up again, as `a-team board <name> setup` does.
 2. Give the team its own GitHub App (next section). The dispatcher won't run the team without one.
 3. Write the team's vision with `a-team vision <name>`, or **Write the vision with me** in the
    app's Commands: an interview that opens it as a draft PR for you to merge. Skip it and the Lead
@@ -95,7 +95,8 @@ a-team app create <team>
    (service `a-team-app`, account `<owner>`, base64-encoded) — never on disk — and writes
    `app: { id, slug }` into the team's config.
 3. The App's install page opens. Install it on the team's repo, then run
-   `a-team board <team> check`: its `identity:` line says whether a token mints and the App can push, and what to grant if it can't.
+   `a-team board <team> check`. Once a token mints and the App can push, it prints an `identity:` line saying so;
+   until then, a `problem` line for `app` says what to fix, like the permission to grant.
 
 One App serves every team under the same account. Run `app create` for a second team there and it
 reuses the first team's App; install that App on the second repo too. If the key is in the Keychain
@@ -138,7 +139,7 @@ commits are authored as `<app>[bot]`. Your own `gh` login and git config are unt
 - **Stepping into a run.** `a-team attach <team> <role>` does what `a-team stop` does, then runs
   `claude --resume` on the latest run's session in the team's `workdir`, so you pick up the
   conversation with everything it had worked out. Quitting lets the role start again. With a
-  `<task>`, it does the same for that one Dev run.
+  `<task>`, it does the same for that one Dev or Reviewer run.
 - **Permissions** come from `settings/agents.json`, the role's own `settings/<role>.json`, and
   the task prompt in `tasks/`. Runs use auto mode, and anything that would ask for permission is
   refused rather than waiting for someone to answer. The deny rules (merging, closing issues, force-pushing, pushing to `main`,
@@ -224,7 +225,8 @@ act on a board in a newer format than it knows. Instead it says why and stops, a
 (~/code/a-team/mine) would move the board from format 1 to 2, and only the installed one
 (/opt/homebrew/bin/a-team) may: try it with --dry-run, or with A_TEAM_STATE set to a copy`, or asks
 you to merge the default branch.
-`a-team install` asks before replacing a dispatcher installed from somewhere else, so trying a
-clone can't take over the real one by accident. When a
+`a-team install` asks before replacing a dispatcher installed from somewhere else, and with no
+terminal to ask in it refuses unless you pass `--replace`, so trying a clone can't take over the real
+one by accident. When a
 dispatcher starts an agent, it puts its own `bin` first on the agent's `PATH`, ahead of your login shell's, and fills in the
 permission rules from its own location, so the agent uses that same copy of a-team.
