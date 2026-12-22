@@ -13,7 +13,8 @@ time it took, across every team:
 Work · 7 waiting on you (12 a week ago) · 23 accepted in 7 days · 3h 10m of yours · 7.3 per hour
 ```
 
-*Waiting on you* counts every card in Work, including those `Ctrl+T M` hides. *Accepted* counts the task
+*Waiting on you* counts every card in Work, including those `Ctrl+T M` hides, and the task PRs summed up under
+Review, but not a card waiting on another repo. *Accepted* counts the task
 PRs merged and the pitches accepted, whether from here or on GitHub. a-team counts from the day it's
 installed: until it has a week's record the comparison is left out and *accepted* covers the days it
 has, and with nothing recorded yet the title shows only what's waiting.
@@ -21,7 +22,8 @@ has, and with nothing recorded yet the title shows only what's waiting.
 *Of yours* is the time you spent in Work in the last 7 days, and *per hour* what you accepted for
 each hour of it. a-team times you only here, never on GitHub, and only while you're there: between
 cards it stops counting 15 seconds after your last key, and on a card or in a report 2 minutes after
-it, until the next one. Opening a card on GitHub (`g`) stops the clock until your next key in Work. Time with a
+it, until the next one. Opening a card on GitHub with `g` on its card stops the clock until your next key in Work;
+`g` in the reader doesn't. Time with a
 card's reader open, commenting included, counts against that card, and a try counts in full, up to
 30 minutes. Time in Work with no reader open counts as *other* for the team whose lane is selected.
 Time in Overseer doesn't count. Neither figure shows until some time has been recorded.
@@ -46,7 +48,8 @@ so it can be out of fewer than *Accepted*; **Touches**, your comments per one of
 onwards, where accepting isn't one; and **Untouched**, how many pitches finished in the last 7 days that you approved
 without a comment while Pitched, and whose tasks and their PRs you never commented on. They show `–`
 with nothing to count, and stay blank for a team with no record yet. Then **Yours (7d)**, your time on it in the last 7 days, and **/h**, what you accepted per
-hour of it. Days and weeks before your time was first recorded are left blank, not zero. The **All**
+hour of it. Days before your time was first recorded are left blank in the chart, not zero, and these two
+columns show `–` until some time is recorded. The **All**
 row at the bottom covers every team. A task that entered Ready before its team's
 record began isn't counted in either. `Esc` closes it.
 
@@ -56,7 +59,8 @@ days, the last 30 or everything recorded. Each row shows its total, its runs and
 cost, with `–` for nothing. A pitch counts the runs on its tasks too, and a run on several items is
 split evenly between them, so a team's 7-day total matches Trends. Under each team, *Discovery &
 upkeep* is runs on no item, and *Other items* is runs on Ideas never pitched and on your own items.
-The Lead gives each pitch its theme when it drafts it, and Spending follows it. `Right` and `Left` expand and collapse a row, `Enter` on a pitch opens its card, and `Esc`
+The Lead gives each pitch its theme when it drafts it, and Spending follows it; a pitch with none is under
+*No theme*. The foot says the costs are at API prices, and from which day. `Right` and `Left` expand and collapse a row, `Enter` on a pitch opens its card, and `Esc`
 closes it. To change the period, `Tab` to the periods above the table and pick one with `Left`/`Right`.
 
 On a narrow terminal, the tables in Trends, Spending and Decisions give way the same way: the column
@@ -118,6 +122,8 @@ A card reads as the issue's number, then its title:
 - **What it is.** 💡 an Idea, `◇` a pitch, `‹›` a task, 📄 the Customer lead's docs PR, 🔑 a task
   [asking for a secret](#answering-from-a-card). Triage
   and Pitches show the kind in their heading instead, so only a card of another kind wears its own.
+  After its number, the docs PR or proposal says `Customer lead`, a Dependabot PR `Dependabot`, and a
+  [fix](#when-main-is-red) `fix`.
 - **Its Priority.** The issue number is coloured by Priority, in the colours GitHub gives them:
   green for Low, amber for Medium, red for High and pink for Urgent. A task with none of its own
   wears its pitch's. An unranked card's number is plain.
@@ -139,10 +145,10 @@ A card reads as the issue's number, then its title:
 - **Its review.** With the [Reviewer](how-a-team-works.md#the-reviewer) on, a task whose PR it has
   reviewed says `reviewed` after its number, and how many points it left for you to consider, like
   `#412  reviewed · 1 to consider · ...`.
-- **Trouble.** A PR that's failing CI, conflicts with its base, is still running CI or is still a
-  draft is the Dev's to fix, and the card says which, like `#124  dev · CI failing · ...`. With the
-  Reviewer on, a green draft it hasn't reviewed yet is its turn instead: `#124  reviewer · awaiting
-  review · ...`. A PR whose base just moved shows `resolving mergeable status` until GitHub has worked out whether it
+- **Trouble.** A task whose PR is failing CI, conflicts with its base, is still running CI or is still a
+  draft is the Dev's to fix, so it isn't a card in Review: the line under Review names it and what's wrong,
+  like `1 with the Dev: #124 CI failing`. With the Reviewer on, a green draft it hasn't reviewed yet is its
+  turn instead: `1 with the Reviewer: #124`. A PR whose base just moved reads `resolving mergeable status` there until GitHub has worked out whether it
   still merges. Where the base requires branches to be up to date, a PR that falls behind it reads
   `behind main` until the dispatcher, within a pass, merges `main` into it, then `CI running` until CI passes on
   the result. Only one that conflicts wakes a Dev.
@@ -152,7 +158,7 @@ and a PR row wears a pull request glyph in place of `PR`. No terminal says which
 the icons come out wrong, pick *Nerd Font* or *Unicode* under **Settings → Dashboard**.
 
 The line at the foot says why the card you're on is where it is, like
-`#118 · lead · answering your feedback since 08:14`, and how long ago the cards were read.
+`#118 · lead · answering your feedback since 08:14`, and how long ago the cards were synced.
 
 In every area, at the top right beside the menus, an alert like `? #481 +2` says what has become your move since you
 opened the app: a pitch in Pitched, a PR in review or the Dev's question, the newest and how many
@@ -162,7 +168,7 @@ before its title until you open it.
 ## Holding up a task
 
 When a task waits on something, on its own team or another's, the card that would free it says
-so after its number, wherever it is: Pitches, Blocked or Review.
+so after its number, wherever it is: Triage, Pitches, Blocked or Review.
 
 ```
 ✓ ‹› #81 ⛓ frees a-team #499  An app without AppShell can install the clipboard
@@ -242,7 +248,7 @@ and there, and that team's cards take a moment longer. A sync short of GitHub AP
 cards as they were.
 
 Work also reads the record when you press `F5`, and by itself every five minutes while it's in
-front. Coming back from Overseer puts you on the card you left, and reads again only if an agent has
+front, its title ending in `Reading…` meanwhile. Coming back from Overseer puts you on the card you left, and reads again only if an agent has
 started or finished a run, or five minutes have passed, since the last read.
 
 Each team's tab is read on its own. While its first read takes more than a moment, it shows a
@@ -356,7 +362,7 @@ Ticking never stops you accepting: `a` only says how many are left, like `3 crit
 - **Give a secret the team asks for.** A task that needs a GitHub Actions secret only you can give waits in
   Blocked with a 🔑 and the secret's name, like `🔑 #702  lead · needs WINGET_TOKEN · …`, and the reader shows who
   asked, where it goes and why. On its card or in the reader, press `k` (**Cards → Give secret…**, or **Give secret…**
-  in Commands). **Give a secret** says what's asked for, and says so if saving will replace one already set; type
+  in Commands), which the status bar offers as `k Give secret`. **Give a secret** says what's asked for, and says so if saving will replace one already set; type
   or paste it into **Value**, which shows `•` for each character, and press **Save**. It's stored with GitHub as an encrypted secret
   of the repo or the environment, under your own GitHub sign-in, so you need to be an admin of the repo. The task goes
   back in the Dev's queue, with no reply needed, and its history says `gave WINGET_TOKEN`. No agent sees the
@@ -371,9 +377,10 @@ Ticking never stops you accepting: `a` only says how many are left, like `3 crit
   stays greyed out until a box is ticked. It posts one comment on the PR as you, quoting each ticked
   point and ending `Please fix these.` and your note, and the Dev fixes them all in one run. `Esc` asks
   for nothing. On a card with nothing to consider, or not yet reviewed, the command is greyed out.
-- **Hold a task.** On a Ready task's card, press `h` (**Cards → Hold**). **Hold #n** asks `Why:`;
-  `Enter` or **Hold** posts your reason on the task and the card moves to Blocked, where the Dev
-  leaves it alone. `Enter` with no reason holds nothing: `Why:` turns red and the foot says `Why is needed`
+- **Hold a task.** Work shows a Ready task only once it's held or waits on another repo, both in
+  Blocked, so `h` (**Cards → Hold**) holds one that waits. **Hold #n** asks `Why:`; `Enter` or **Hold**
+  posts your reason on the task, and the Dev leaves it alone. To hold any other Ready task, run
+  `a-team board <team> hold you <n> <file>`, with your reason in `<file>`. `Enter` with no reason holds nothing: `Why:` turns red and the foot says `Why is needed`
   until you type one. `Esc` holds nothing.
 - **Free what the dispatcher gave up on.** *Held by the dispatcher* means three runs started for exactly the same
   reasons each finished with nothing changed (`dispatch.maxRuns` sets how many), so it stopped starting them. It holds
@@ -428,7 +435,8 @@ Ticking never stops you accepting: `a` only says how many are left, like `3 crit
   ([Confirming](app.md#confirming)), saying how many of a task's [criteria](#criteria) aren't ticked,
   if any. For a task, its PR is squash-merged and its
   branch deleted. The Customer lead's docs PR and another team's PR are merged the same way, and so is a document pitch,
-  from Pitches: the card leaves, and the Lead's next run reads the new vision. If it isn't ready yet,
+  from Pitches: the card leaves, and the Lead's next run reads the new vision, or for a docs proposal
+  the Customer lead's next run writes the docs it outlines. If it isn't ready yet,
   `a` says why instead.
 
 ### While it's being written

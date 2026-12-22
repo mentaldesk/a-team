@@ -21,7 +21,7 @@ beside it, as in `a-team · Lead ✺ · Dev >`, or says `idle`. A [stuck role](#
 instead of as running, as in `a-team · Dev ⚠ stuck · Reviewer ⚠ stuck`. Where cards are past their column's limit, it counts them: `2 over`. When the Lead or Customer lead gave up on a reason with no item to hold, it says so until the reasons change, as in `lead gave up: room in Pitched for a drafted pitch · 3 runs`.
 
 Each card is a chip: a mark for what it is, its number, and how long it has been in that column, in
-the largest unit, as in `◆404  6d`.
+the largest unit, as in `◆404   6d`.
 
 | Mark | Is |
 |---|---|
@@ -36,9 +36,9 @@ instead: an idea, a pitch, a task or the docs PR.
 A chip's mark and number are drawn in its Priority's colour, which for a task with none of its own is its
 pitch's. Its age is in one whole unit, `now`, `5m`, `3h` or `12d`, in the theme's own colour, and
 turns amber only once the card is past its column's limit. A card another task is waiting on, the one
-[Work](work.md) tags `⛓ frees`, wears an amber `⚠` between its number and its age, as in `●81 ⚠6d`. A card that's
+[Work](work.md) tags `⛓ frees`, wears an amber `⚠` between its number and its age, as in `●81  ⚠ 6d`. A card that's
 blocked for any reason, waiting on another task, on another repo or on your answer, wears `⊘` there (the Nerd Font
-blocked icon), as in `●82 ⊘2d`. A card an agent is working on plays
+blocked icon), as in `●82  ⊘ 2d`, and one that's both wears `⊘⚠`. A card an agent is working on plays
 its role's animation in place of its age:
 
 | Role | Animation | Looks like |
@@ -103,7 +103,7 @@ whole board, with the card you picked still selected, or the one you were on bef
 `o` opens the selected card in the reader [Work](work.md) opens, with its body, its history and its comments, for any
 card on the board.
 
-A card Work is showing offers what it offers there, with the same keys: Approve, Accept, Try, Decline, Not now, as
+A card in one of Work's columns offers what it offers there, with the same keys, even one *Only mine* hides: Approve, Accept, Try, Decline, Not now, as
 they apply, and the ranks under a card still to rank. After you use one the reader closes, as it does in Work, and the chip moves to its new column
 at once, or back again if the board refuses it. Any other card offers Comment, GitHub and Close.
 
@@ -118,7 +118,7 @@ is dimmed.
 `w` goes to the card in Work: Work opens on the card's team with the card selected. Only the cards Work is showing can
 be gone to, so on any other card `w` is dimmed in the menus and missing from the panel's keys, and running it from
 Commands (`Ctrl+E`) says so on the status bar, as in `#672 isn't in Work: nothing's waiting on you for it`, and leaves
-you in Overseer. A card that *Only mine* hides counts as one Work isn't showing. `Ctrl+G W` still goes back to where you last were in Work.
+you in Overseer. For `w`, a card that *Only mine* hides counts as one Work isn't showing. `Ctrl+G W` still goes back to where you last were in Work.
 
 ## Reading the boards
 
@@ -220,8 +220,8 @@ long run with work waiting behind it. A Lead or Customer lead run that isn't on 
 The role's line wears `⚠` and says what's wrong, which run, and what's waiting on its slot:
 
 ```
-⚠ Dev       stuck · run 67118 outlived its 2h limit by 19d · holds 1 of 3 slots
-⚠ Reviewer  stuck · run 51200 is on #516, closed 29 Oct · holds its only slot, 3 PRs waiting
+⚠ Dev           stuck · run 67118 outlived its 2h limit by 19d · holds 1 of 3 slots
+⚠ Reviewer      stuck · run 51200 is on #516, closed 29 Oct · holds its only slot, 3 PRs waiting
 ```
 
 Where the panel is too narrow for the line, it says it in full again below the roles. Where a role has more than one stuck run, the line describes the oldest and adds `+1 more`. `a-team status` prints
@@ -240,7 +240,7 @@ output until you press `End`, and `PgUp`, `PgDn`, `Home` and `End` scroll, bring
 
 `l` copies the highlighted lines and `a` the whole log, each line in full: the whole command or error,
 not the clipped row on screen. A folded run of tool calls copies the one it shows. The status bar
-says how much went. With the [Mac keys](app.md#mac-keys) installed, `Cmd+C` copies as `l` does. Over
+says how much went. `Ctrl+C` copies as `l` does, and so does `Cmd+C` with the [Mac keys](app.md#mac-keys) installed. Over
 SSH, copies reach your own clipboard as [Copying and links](app.md#copying-and-links) says.
 
 A run of tool calls draws as a single row, so the agent's own words aren't pushed off the top.
@@ -276,7 +276,7 @@ from the card you want stopped.
 
 From a shell, `a-team stop <team> <role>` stops a run and holds the role, and
 `a-team attach <team> <role>` steps into its last run. Add a task number to either, and to
-`a-team resume`, to act on that one Dev run alone.
+`a-team resume`, to act on that one Dev or Reviewer run alone.
 
 While any of these is going, a line at the foot of the window says so. If one fails, the line says
 why, in red. Pausing and interrupting never make you wait: they queue behind anything else being

@@ -6,7 +6,8 @@ Cmd and Option keys, this Guide, and confirming what can't be undone.
 ## The Assistant
 
 `Ctrl+G A`, **Go → Assistant** or **Assistant** in Commands opens a Claude Code conversation down the right of
-whichever area you're in, with the cursor in its question box. Pressing or choosing it again closes it.
+whichever area you're in, with the cursor in its question box. Pressing or choosing it again closes it,
+or, where it shares a pane and another tab is in front, brings it to the front.
 It stays open as you move between Work and Overseer.
 
 Ask it anything about your teams: why a card has sat so long, what a team spent yesterday, why a
@@ -50,10 +51,11 @@ Partway through a chord, the status bar shows what you've pressed so far, like `
 finishes no chord cancels it, says so on the status bar, and does nothing else; so does `Esc`.
 
 `F1` shows the keys. *Everywhere*, on the left, lists the ones that work anywhere, under the menu
-that holds them. Beside it, headed with where you are (Work, Overseer, a team's panel, a full-screen
-log or the Assistant), are the ones for there. *Help → Show keys* and **Show keys** in Commands open it too, and
-`Esc` or its *Esc Close* button closes it. *Press F1 for help*, at the right end of the status bar,
-is the only key it names. The rest of it starts with where you are (Work's filter, or Overseer) and
+that holds them. Beside it, headed with where you are (Work, its Priority Inbox, Overseer, its filter, a
+team's panel, a full-screen log or the Assistant), are the ones for there. *Help → Show keys* and **Show keys** in
+Commands open it too, and `Esc` or its *Esc Close* button closes it. *Press F1 for help*, at the right end of the
+status bar, is the only key it names, except that a card asking for a secret adds `k Give secret` before it. The
+rest of it starts with where you are (Work's filter, Overseer, the Assistant or the dispatcher's log) and
 when the cards were last synced in Work, or the boards last read in Overseer, then says what's selected or going on. The app's version is in
 *Help → About*.
 

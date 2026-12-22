@@ -6,8 +6,9 @@ which is [further down](#settings).
 
 ## The Teams screen
 
-A row per team: its name, its repo, whether it's `working`, `paused` or has its `budget reached`,
-what its runs have cost **Today**, since midnight, and its health. Each action is a button at the
+A row per team: its name, its repo, whether it's `working`, `paused` or has its `budget reached`
+(or `can't read this file`, [below](#when-a-team-cant-run)), what its runs have cost **Today**, since midnight, and
+its health. Each action is a button at the
 foot with its key on it, and happens straight away, saying so on the line beneath.
 
 | Key | Does |
@@ -78,9 +79,10 @@ next run uses it.
 [reviews the vision](#reviewing-the-vision), which roles it runs, and its limits. Every team has a Lead and a Dev; tick **Customer lead** to add the
 [Customer lead](how-a-team-works.md#the-customer-lead) (see [Turning on the Customer lead](#turning-on-the-customer-lead)),
 and untick it to take it away again. Tick **Reviewer** to have the
-[Reviewer](how-a-team-works.md#the-reviewer) review each task PR before it reaches you. Tick **Mockups** to have the Lead [show a pitch's new screens as pictures](how-a-team-works.md#pictures-in-a-pitch); every team starts with it off. **Stakeholders**, **Contributes to** and **Skills** open a list: type to
-narrow it as in Commands, `Space` marks a name, and `Enter` keeps what's marked. Each
-field says what it's for underneath. `Ctrl+Enter` (**Save**) saves them into the team's file, leaving everything else in it as it was, and
+[Reviewer](how-a-team-works.md#the-reviewer) review each task PR before it reaches you. Tick **Mockups** to have the Lead [show a pitch's new terminal screens as pictures](how-a-team-works.md#pictures-in-a-pitch); every team starts with it off. **Stakeholders**, **Contributes to** and **Skills** open a list: type to
+narrow it as in Commands, `Space` marks a name, and `Enter` keeps what's marked. Type a name the list hasn't
+got and `Enter` adds it too, like a skill that isn't installed on this machine, which the list marks `(not installed)`.
+The line under the buttons says what the field you're on is for. `Ctrl+Enter` (**Save**) saves them into the team's file, leaving everything else in it as it was, and
 `Esc` (**Cancel**) cancels. `Enter` never saves. `F1` lists every key the form takes. A save it won't take
 turns the label of every wrong field red and moves you to the first. The foot names the field you're on and how many more there are, like `Repo is required  •  2 more to fix`, and each mark goes as you fix it.
 
@@ -90,7 +92,8 @@ turns the label of every wrong field red and moves you to the first. The foot na
   the nearest folder above it that's there. `Enter` goes into a folder, and into `../` at the top (or
   `Backspace`) to go up. Typing searches the folder you're in and every folder below it, and `Enter` on
   a match goes straight into it. **Use this folder** (`Ctrl+Enter`) puts the folder you're in into Workdir. A Workdir with no `main` checkout in it shows under
-  **Problems** before you save.
+  **Problems** before you save. Where the team's file puts its `checkout` somewhere other than the Workdir's `main`,
+  a **Checkout** row below **Try** shows it, read-only: change it in the file.
 - **Vision** and **First page** list the repo's Markdown files on its default branch. Type to narrow the list
   and `Enter` to pick one. Type a path that isn't there and `Enter` uses it anyway: the field then says
   the Lead or Customer lead will draft it.
@@ -189,15 +192,15 @@ there. Rename it back to `<team>.json` to bring the team back.
 ## When a team can't run
 
 The **Health** column reads `checking…` while A-Team checks each team, then `ok` or how many problems
-it found. That count includes notes, which the team runs with, so a team can read `1 problem` and be
+it found, or `check failed` if the check itself couldn't finish. That count includes notes, which the team runs with, so a team can read `1 problem` and be
 working. A note puts no `⚠` on its roles in [Overseer](overseer.md). One note counts the repo's open issues and PRs
 that show on no card, and names them, like `2 open on GitHub not on the board: #131, #140`. It shows only while they
 differ, and leaves out one opened since the board last read the repo, which arrives on the next read.
 
-- **Problems**: open the team, and its form lists them at the top, one a line, notes among them, each naming what it's
-  about and what's wrong. A board that's missing a label can be set
+- **Problems**: open the team, and its form lists them at its foot, above the buttons, one a line, notes among them,
+  each naming what it's about and what's wrong. A board that's missing a label can be set
   up again with `F12` (*Repair*).
-- **`can't read this file`**: the team's file isn't valid. Select it, and the foot of the screen names
+- **`can't read this file`**, in place of the team's status, with `1 problem` under Health: the team's file isn't valid. Select it, and the foot of the screen names
   the line that's wrong. Fix it in the file; the team can't be started or paused until you do.
 
 `GitHub didn't answer for docs/guide/index.md: checking again next pass` means GitHub couldn't say
